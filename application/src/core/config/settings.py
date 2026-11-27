@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Annotated, Literal
 
 from dotenv import find_dotenv
@@ -9,9 +10,9 @@ __all__ = ("settings", )
 
 
 class AppSettings(BaseModel):
-    title: str = "FastAPI Course Lesson 22"
+    title: str = "FastAPI Course Lesson 23"
 
-    mode: Literal["PROD", "DEV"] = "PROD"
+    mode: Literal["PROD", "DEV"]
 
 
 class DocsSettings(BaseModel):
@@ -56,6 +57,14 @@ class HashSettings(BaseModel):
     algorithms: list[str] = ["argon2"]
 
 
+class PermissionsSettings(BaseModel):
+    file: str = "permissions.json"
+
+    @property
+    def path(self) -> Path:
+        return Path(__file__).parent / self.file
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=find_dotenv(),
@@ -71,6 +80,7 @@ class Settings(BaseSettings):
     rate_limit: RateLimitSettings = RateLimitSettings()
     api: ApiSettings = ApiSettings()
     hash: HashSettings = HashSettings()
+    permission: PermissionsSettings = PermissionsSettings()
 
 
 

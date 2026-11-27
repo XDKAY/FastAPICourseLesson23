@@ -6,6 +6,6 @@ from application.src.dependencies.current_user import CurrentUserDep
 router = APIRouter(tags=["User"])
 
 
-@router.get("/protected_resource", response_model=UserResponseScheme)
-def protected_resource_endpoint(current_user: CurrentUserDep):
+@router.get("/me", response_model=UserResponseScheme)
+def me_endpint(current_user: CurrentUserDep):
     return current_user

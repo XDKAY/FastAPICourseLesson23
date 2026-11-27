@@ -18,7 +18,15 @@ class AbstractUserRepository(ABC):
     __MODEL = None
 
     @abstractmethod
+    def get_users(self) -> list['__MODEL']:
+        ...
+
+    @abstractmethod
     def add(self, user: UserRequestScheme) -> UserResponseScheme:
+        ...
+
+    @abstractmethod
+    def delete(self, id: str) -> None:
         ...
 
     @abstractmethod
@@ -37,6 +45,9 @@ class UserRepository(AbstractUserRepository):
     def __init__(self, database: Database) -> None:
         self._database = database
 
+    def get_users(self) -> list[UserResponseScheme]:
+        return [UserResponseScheme.model_validate(user) for user in self._database.vault]
+
     def add(self, user: UserRequestScheme) -> UserResponseScheme:
         model = self.__MODEL(
             username=user.username,
@@ -46,6 +57,14 @@ class UserRepository(AbstractUserRepository):
         self._database.vault.append(model)
 
         return UserResponseScheme.model_validate(model)
+
+    def delete(self, id: str) -> None:
+        for i, user in enumerate(self._database.vault):
+            if compare_value(user.id, id):
+                self._database.vault.remove(user)
+                break
+
+        return None
 
     def get_by_id(self, id: str) -> Optional[UserResponseScheme]:
         for user in self._database.vault:

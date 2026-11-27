@@ -1,4 +1,4 @@
-DOCKER_IMAGE_NAME=fastapi_course_lesson22
+DOCKER_IMAGE_NAME=fastapi_course_lesson23
 .PHONY: build run logs start stop clean
 
 

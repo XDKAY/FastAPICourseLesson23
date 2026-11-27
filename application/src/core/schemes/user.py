@@ -71,5 +71,6 @@ class UserResponseScheme(BaseModel):
 
     id: str
     username: str
+    role: Annotated[str, Field(exclude=True)]
     hashed_password: Annotated[str, Field(exclude=True)]
     created_at: datetime
